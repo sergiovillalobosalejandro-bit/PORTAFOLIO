@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sergio Morales | Fullstack Developer</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cyber-yellow: #f2c94c;
+            --cyber-gold: #bf9b30;
+            --cyber-red: #e63946;
+            --cyber-dark: #050508;
+            --cyber-panel: #111318;
+            --cyber-border: #2a2d35;
+            --cyber-text: #d4d4d4;
+            --cyber-muted: #6b7280;
+            --cyber-green: #00ff41;
+        }
+
+        body {
+            font-family: 'Rajdhani', 'Courier New', monospace;
+            background: var(--cyber-dark);
+            color: var(--cyber-text);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding: 26px 16px 40px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.03) 2px,
+                    rgba(0, 0, 0, 0.03) 4px
+                ),
+                radial-gradient(ellipse at 20% 0%, rgba(242, 201, 76, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 85% 100%, rgba(230, 57, 70, 0.08) 0%, transparent 58%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.015) 2px,
+                rgba(0, 0, 0, 0.015) 4px
+            );
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            width: min(1120px, 100%);
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .panel {
+            background: var(--cyber-panel);
+            border: 1px solid var(--cyber-border);
+            border-radius: 4px;
+            box-shadow:
+                0 0 0 2px rgba(242, 201, 76, 0.06),
+                0 0 40px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+            animation: panel-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                var(--cyber-gold) 20%,
+                var(--cyber-yellow) 40%,
+                transparent 60%,
+                var(--cyber-gold) 80%,
+                transparent 100%
+            );
+            opacity: 0.6;
+            z-index: 3;
+        }
+
+        @keyframes panel-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .corner-decor {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            pointer-events: none;
+            opacity: 0.3;
+            z-index: 4;
+        }
+
+        .corner-decor.tl {
+            top: 7px;
+            left: 7px;
+            border-top: 1px solid var(--cyber-yellow);
+            border-left: 1px solid var(--cyber-yellow);
+        }
+
+        .corner-decor.tr {
+            top: 7px;
+            right: 7px;
+            border-top: 1px solid var(--cyber-yellow);
+            border-right: 1px solid var(--cyber-yellow);
+        }
+
+        .corner-decor.bl {
+            bottom: 7px;
+            left: 7px;
+            border-bottom: 1px solid var(--cyber-yellow);
+            border-left: 1px solid var(--cyber-yellow);
+        }
+
+        .corner-decor.br {
+            bottom: 7px;
+            right: 7px;
+            border-bottom: 1px solid var(--cyber-yellow);
+            border-right: 1px solid var(--cyber-yellow);
+        }
+
+        .hero {
+            padding: 30px 28px 24px;
+            border-bottom: 1px solid var(--cyber-border);
+            background: linear-gradient(180deg, rgba(242, 201, 76, 0.04) 0%, transparent 100%);
+        }
+
+        .hero-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .status-pill {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--cyber-muted);
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyber-green);
+            box-shadow: 0 0 8px var(--cyber-green);
+            animation: pulse-dot 1.8s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        .intro {
+            color: var(--cyber-yellow);
+            text-transform: uppercase;
+            font-family: 'Share Tech Mono', monospace;
+            letter-spacing: 1.5px;
+            font-size: 0.72rem;
+        }
+
+        h1 {
+            font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+            color: var(--cyber-yellow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.05;
+            text-shadow: 0 0 20px rgba(242, 201, 76, 0.24);
+            margin-top: 6px;
+        }
+
+        .subtitle {
+            margin-top: 8px;
+            color: #c2c5ce;
+            font-size: 1.06rem;
+            line-height: 1.35;
+            max-width: 760px;
+        }
+
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            color: var(--cyber-muted);
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.66rem;
+            letter-spacing: 1px;
+        }
+
+        .header-bar span {
+            display: flex;
+            gap: 5px;
+        }
+
+        .header-bar .val {
+            color: var(--cyber-yellow);
+        }
+
+        .content {
+            padding: 20px 22px 26px;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 14px;
+        }
+
+        .card {
+            border: 1px solid rgba(242, 201, 76, 0.12);
+            background: linear-gradient(160deg, rgba(17, 19, 24, 0.98) 0%, rgba(12, 14, 19, 1) 100%);
+            border-radius: 4px;
+            padding: 16px 16px 14px;
+            position: relative;
+        }
+
+        .card h2 {
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--cyber-yellow);
+            font-size: 0.78rem;
+            margin-bottom: 10px;
+        }
+
+        .about {
+            color: #ccd0d8;
+            line-height: 1.45;
+            font-size: 1.02rem;
+        }
+
+        .meta-list {
+            margin-top: 12px;
+            display: grid;
+            gap: 8px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--cyber-muted);
+        }
+
+        .meta-list span {
+            color: var(--cyber-yellow);
+        }
+
+        .stack-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            border: 1px solid rgba(242, 201, 76, 0.22);
+            border-radius: 2px;
+            padding: 6px 10px;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            font-size: 0.67rem;
+            letter-spacing: 0.8px;
+            color: #d9d2a8;
+            background: rgba(242, 201, 76, 0.05);
+        }
+
+        .projects {
+            display: grid;
+            gap: 10px;
+        }
+
+        .project-item {
+            border: 1px solid rgba(230, 57, 70, 0.16);
+            border-left: 3px solid rgba(230, 57, 70, 0.5);
+            border-radius: 3px;
+            background: linear-gradient(160deg, rgba(230, 57, 70, 0.08) 0%, rgba(230, 57, 70, 0.03) 100%);
+            padding: 12px;
+        }
+
+        .project-item h3 {
+            font-size: 1rem;
+            color: #e9c0c4;
+            margin-bottom: 4px;
+        }
+
+        .project-item p {
+            color: #bfc2cb;
+            font-size: 0.94rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .project-link,
+        .contact-link {
+            color: var(--cyber-yellow);
+            text-decoration: none;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-size: 0.68rem;
+        }
+
+        .project-link:hover,
+        .contact-link:hover {
+            text-decoration: underline;
+            text-decoration-color: rgba(242, 201, 76, 0.35);
+        }
+
+        .contact-box {
+            display: grid;
+            gap: 8px;
+        }
+
+        .contact-item {
+            padding: 9px 10px;
+            border: 1px solid var(--cyber-border);
+            border-radius: 2px;
+            background: rgba(5, 5, 8, 0.34);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--cyber-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .contact-item strong {
+            color: #c4c8d1;
+            font-size: 0.64rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 500;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 12px;
+            color: rgba(107, 114, 128, 0.36);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 920px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .status-pill {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 18px 10px 28px;
+            }
+
+            .hero {
+                padding: 22px 16px 18px;
+            }
+
+            .content {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .subtitle {
+                font-size: 0.95rem;
+            }
+
+            .about {
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <main class="container">
+        <section class="panel">
+            <div class="corner-decor tl"></div>
+            <div class="corner-decor tr"></div>
+            <div class="corner-decor bl"></div>
+            <div class="corner-decor br"></div>
+
+            <header class="hero">
+                <div class="hero-top">
+                    <p class="intro">// Profile online</p>
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        AVAILABLE FOR FREELANCE
+                    </div>
+                </div>
+
+                <h1>Sergio Alejandro Morales Villalobos</h1>
+                <p class="subtitle">
+                    Fullstack developer de Medellin, 22 anos. Construyo productos web,
+                    automatizaciones con IA y flujos robustos para equipos que quieren escalar.
+                </p>
+
+                <div class="header-bar">
+                    <span>Role: <span class="val">Fullstack + AI Automation</span></span>
+                    <span>City: <span class="val">Medellin</span></span>
+                    <span>Age: <span class="val">22</span></span>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="card">
+                    <h2>About me</h2>
+                    <p class="about">
+                        Me especializo en backend con Python/FastAPI y en frontend con React,
+                        JavaScript, HTML y CSS. Trabajo con bases de datos SQL y NoSQL,
+                        despliegues con Docker y soluciones de IA aplicada como RAG,
+                        fine-tuning, system prompts y automatizaciones con n8n.
+                    </p>
+                    <div class="meta-list">
+                        <div>Focus: <span>APIs, IA aplicada y automatizacion</span></div>
+                        <div>Current stack: <span>FastAPI + React + Docker</span></div>
+                        <div>Databases: <span>MongoDB, MySQL, PostgreSQL</span></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Tech stack</h2>
+                    <div class="stack-grid">
+                        <span class="chip">Python</span>
+                        <span class="chip">C++</span>
+                        <span class="chip">JavaScript</span>
+                        <span class="chip">React</span>
+                        <span class="chip">HTML</span>
+                        <span class="chip">CSS</span>
+                        <span class="chip">FastAPI</span>
+                        <span class="chip">Docker</span>
+                        <span class="chip">n8n</span>
+                        <span class="chip">MongoDB</span>
+                        <span class="chip">MySQL</span>
+                        <span class="chip">PostgreSQL</span>
+                        <span class="chip">RAG</span>
+                        <span class="chip">Fine-tuning</span>
+                        <span class="chip">System prompts</span>
+                        <span class="chip">AI Automation</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Featured projects</h2>
+                    <div class="projects">
+                        <article class="project-item">
+                            <h3>Proyecto Frontend 01</h3>
+                            <p>Interfaz web desplegada en Vercel con enfoque en experiencia clara y rapida.</p>
+                            <a class="project-link" href="https://frontend-ruddy-nine-54.vercel.app" target="_blank" rel="noopener noreferrer">View live project</a>
+                        </article>
+
+                        <article class="project-item">
+                            <h3>Proyecto Frontend 02</h3>
+                            <p>Mini proyecto publicado en Netlify como experimento de maquetacion y flujo UI.</p>
+                            <a class="project-link" href="https://cheery-dieffenbachia-926af3.netlify.app" target="_blank" rel="noopener noreferrer">View live project</a>
+                        </article>
+                    </div>
+                </div>
+
+                <aside class="card">
+                    <h2>Contact</h2>
+                    <div class="contact-box">
+                        <div class="contact-item">
+                            <strong>Email</strong>
+                            <a class="contact-link" href="mailto:sergiovillalobosalejandro@gmail.com">sergiovillalobosalejandro@gmail.com</a>
+                        </div>
+
+                        <div class="contact-item">
+                            <strong>Phone</strong>
+                            <a class="contact-link" href="tel:+573242681518">+57 324 268 1518</a>
+                        </div>
+
+                        <div class="contact-item">
+                            <strong>GitHub</strong>
+                            <a class="contact-link" href="https://github.com/sergiovillalobosalejandro-bit" target="_blank" rel="noopener noreferrer">github.com/sergiovillalobosalejandro-bit</a>
+                        </div>
+
+                        <div class="contact-item">
+                            <strong>LinkedIn</strong>
+                            <a class="contact-link" href="https://www.linkedin.com/in/s%C3%A9rgio-morales-547365338/" target="_blank" rel="noopener noreferrer">linkedin.com/in/sergio-morales-547365338</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <p class="footer">// Sergio Morales - Fullstack Developer //</p>
+    </main>
+</body>
+</html>
